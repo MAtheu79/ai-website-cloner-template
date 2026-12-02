@@ -74,6 +74,17 @@ Spring por defecto (Motion): `{ type: "spring", stiffness: 300, damping: 30 }`.
 
 Al terminar, informa al usuario qué transición elegiste, por qué, y los valores (duración, curva) para que pueda pedir ajustes por nombre.
 
+## Kit ya implementado en este repo (úsalo antes de escribir código nuevo)
+
+Las transiciones **espaciales** y de **máscara** existen como código listo, sin dependencias (Web Animations API + `flushSync`). Demo en `/transiciones`.
+
+- `src/hooks/useMorph.ts` → **Shared element** y **Container transform**. Marca el elemento en ambos estados con el mismo `data-morph="<id>"` y llama `morph(id, () => setState(...))`. Los hijos con `data-morph-content` aparecen con fade al final.
+- `src/hooks/useScreenTransition.ts` + `src/components/transitions/TransitionStage.tsx` → **Zoom**, **3D flip**, **Circular reveal** y **Wipe**. Envuelve la pantalla en `<TransitionStage transition={t}>` y llama `t.run("zoom" | "flip" | "circle" | "wipe", () => setState(...), { reverse, origin, color })`.
+- `src/lib/motion.ts` → tokens `duration` / `easing` y `prefersReducedMotion()`.
+- Ejemplos de uso de cada una: `src/components/transitions/TransitionsDemo.tsx`.
+
+Limitación: `useScreenTransition` usa una copia estática (clon del DOM) de la pantalla saliente; vídeos, canvas o inputs en la pantalla vieja se ven congelados durante la transición.
+
 ## Recetas
 
 Las implementaciones de las 16 (Motion para React, CSS puro y View Transitions API) están en [`references/recipes.md`](references/recipes.md). Léelo antes de escribir código.
