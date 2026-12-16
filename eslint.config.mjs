@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Remotion agent skills (reference assets, not app code):
+    ".claude/skills/remotion-*/**",
   ]),
 ]);
 
