@@ -62,4 +62,25 @@ scripts/            # Asset download scripts
 - After editing `AGENTS.md`, run `bash scripts/sync-agent-rules.sh` to regenerate platform-specific instruction files.
 - After editing `.claude/skills/clone-website/SKILL.md`, run `node scripts/sync-skills.mjs` to regenerate the skill for all platforms.
 
+## Skill Recommendations (remind the user)
+When the user starts building, changing or reviewing UI, briefly remind them (one or two lines, before or after the work) which installed skills could help with that task, and why. Suggest; never run a skill they did not ask for unless it is part of the requested workflow. During `/clone-website`, only suggest skills that keep the 1:1 match (review, performance, layout shift), never ones that restyle.
+
+| When the user is... | Suggest |
+|---|---|
+| Cloning a site | `/clone-website`; afterwards `/fix-layout-shift`, `/animation-performance`, `/break-ui` |
+| Starting a new design or picking a style, palette, fonts | `/ui-ux-pro-max`, `/impeccable shape` |
+| Adding or tuning animation (Motion) | `/animate`, `/choreograph`, `/gestures`, `/interrupt-ui`; name an effect with `/animation-vocabulary` |
+| Reviewing existing motion | `/review-animations`, `/improve-animations`, `/find-animation-opportunities`, `/remove-animations` |
+| Polishing or critiquing a finished UI | `/impeccable critique`, `/impeccable polish`, `/emil-design-eng`, `/apple-design` |
+| Adding toasts | `/ask-sonner` (Sonner is installed: `src/components/ui/sonner.tsx`) |
+| Choosing a library for a UI need | `/pick-ui-library` |
+| Testing edge cases or mobile feel | `/break-ui`, `/mobile-native` |
+| Building or documenting components | `/write-stories`, `/component-docs`, `/test-stories`, `/ui-review` (Storybook) |
+| Trying several design options | `/prototype` |
+| Saving design corrections as rules | `/learn-taste` |
+
+Installed UI libraries: Motion (`motion/react`), Sonner, Floating UI (`@floating-ui/react`), Magic UI via `npx shadcn add @magicui/<name>`, shadcn/ui on Base UI, Lucide, Storybook (`npm run storybook`).
+
+`/impeccable` is manual-only: it downloads a compiled engine from its GitHub releases on first use, and its hooks stay off unless the user turns them on.
+
 @docs/research/INSPECTION_GUIDE.md
