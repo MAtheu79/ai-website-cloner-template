@@ -12,6 +12,11 @@
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono",
     monospace;
   --font-heading: var(--font-sans);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --color-tienda-accent: var(--tienda-accent);
+  --color-tienda-accent-soft: var(--tienda-accent-soft);
+  --color-tienda-ink: var(--tienda-ink);
   --color-gh-header: var(--gh-header);
   --color-gh-canvas: var(--gh-canvas);
   --color-gh-fg-muted: var(--gh-fg-muted);
@@ -136,6 +141,31 @@
   --gh-topic-bg: rgba(56, 139, 253, 0.1);
   --gh-btn-bg: #212830;
   --gh-success: #3fb950;
+}
+
+/* Andamio store theme — applied on <html class="tienda"> by app/(tienda)/layout.tsx */
+.tienda {
+  --background: oklch(0.982 0.008 85);
+  --foreground: oklch(0.22 0.02 60);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.22 0.02 60);
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.22 0.02 60);
+  --primary: oklch(0.24 0.02 60);
+  --primary-foreground: oklch(0.98 0.008 85);
+  --secondary: oklch(0.945 0.012 80);
+  --secondary-foreground: oklch(0.24 0.02 60);
+  --muted: oklch(0.945 0.012 80);
+  --muted-foreground: oklch(0.5 0.02 60);
+  --accent: oklch(0.945 0.012 80);
+  --accent-foreground: oklch(0.24 0.02 60);
+  --border: oklch(0.9 0.012 75);
+  --input: oklch(0.9 0.012 75);
+  --ring: oklch(0.64 0.16 42);
+  --radius: 0.875rem;
+  --tienda-accent: oklch(0.64 0.16 42);
+  --tienda-accent-soft: oklch(0.93 0.045 55);
+  --tienda-ink: oklch(0.22 0.02 60);
 }
 
 @layer base {
